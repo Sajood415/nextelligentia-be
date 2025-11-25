@@ -13,6 +13,7 @@ import portfolioRoutes from "./routes/portfolio.routes.js";
 import adminRoutes from "./routes/admin.routes.js";
 import leadRoutes from "./routes/lead.routes.js";
 import jobRoutes from "./routes/job.routes.js";
+import internshipApplicationRoutes from "./routes/internship.routes.js";
 
 // Load environment variables
 dotenv.config();
@@ -45,6 +46,7 @@ app.use("/api/auth", authRoutes);
 app.use("/api/portfolio", portfolioRoutes);
 app.use("/api/leads", leadRoutes);
 app.use("/api/jobs", jobRoutes);
+app.use("/api/internship-applications", internshipApplicationRoutes);
 
 // Welcome route
 app.get("/", (req, res) => {

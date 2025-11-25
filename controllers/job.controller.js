@@ -34,6 +34,28 @@ export const getAllJobs = async (req, res, next) => {
   }
 };
 
+// Get all active internships postings (Public)
+export const getAllInternships = async (req, res, next) => {
+  try {
+    const internships = await Job.find(
+      {
+        status: 'active',
+        type: "internship"  // Filter by type
+      }
+    ).sort({ createdAt: -1 });
+
+    return res.status(200).json({
+      success: true,
+      count: internships.length,
+      internships
+    })
+
+  } catch (error) {
+    next(error);
+  }
+};
+
+
 // Get all jobs (Admin)
 export const getAllJobsAdmin = async (req, res, next) => {
   try {
